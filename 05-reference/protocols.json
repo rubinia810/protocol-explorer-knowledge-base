@@ -1,0 +1,788 @@
+[
+  {
+    "slug": "tcp",
+    "name": "TCP",
+    "full": "Transmission Control Protocol",
+    "cat": "core",
+    "layer": "Транспортный (L4)",
+    "transport": "TCP",
+    "ports": "Порты источника и назначения; номера портов задаются приложениями",
+    "summary": "Обеспечивает надёжный упорядоченный поток байтов между двумя конечными точками. TCP устанавливает логическое соединение, нумерует байты, подтверждает получение и повторно передаёт потерянные данные.",
+    "related": [
+      "udp",
+      "ip",
+      "http",
+      "https",
+      "ssh",
+      "smtp",
+      "smb",
+      "quic"
+    ],
+    "standards": [
+      "RFC 9293 — TCP: https://www.rfc-editor.org/rfc/rfc9293",
+      "RFC 2018 — TCP Selective Acknowledgment: https://www.rfc-editor.org/rfc/rfc2018"
+    ]
+  },
+  {
+    "slug": "udp",
+    "name": "UDP",
+    "full": "User Datagram Protocol",
+    "cat": "core",
+    "layer": "Транспортный (L4)",
+    "transport": "UDP",
+    "ports": "Порты источника и назначения; часто DNS 53, NTP 123, QUIC 443",
+    "summary": "Передаёт независимые датаграммы без установления соединения и без встроенной гарантии доставки, порядка или повторной передачи. Это минимальная транспортная оболочка для приложений, которым важны простота, малые задержки или собственная логика доставки.",
+    "related": [
+      "tcp",
+      "dns",
+      "ntp",
+      "quic",
+      "webrtc",
+      "wireguard"
+    ],
+    "standards": [
+      "RFC 768 — User Datagram Protocol: https://www.rfc-editor.org/rfc/rfc768"
+    ]
+  },
+  {
+    "slug": "ip",
+    "name": "IP",
+    "full": "Internet Protocol",
+    "cat": "core",
+    "layer": "Сетевой (L3)",
+    "transport": "IP поверх канального уровня",
+    "ports": "IPv4: поле Protocol; IPv6: Next Header; портов нет",
+    "summary": "Обеспечивает адресацию и маршрутизацию пакетов между сетями. Маршрутизаторы принимают решение о следующем переходе на основании IP-адреса назначения и таблиц маршрутизации.",
+    "related": [
+      "ethernet",
+      "ipv6",
+      "icmp",
+      "tcp",
+      "udp",
+      "bgp",
+      "dhcp"
+    ],
+    "standards": [
+      "RFC 791 — IPv4: https://www.rfc-editor.org/rfc/rfc791",
+      "RFC 8200 — IPv6: https://www.rfc-editor.org/rfc/rfc8200"
+    ]
+  },
+  {
+    "slug": "bgp",
+    "name": "BGP",
+    "full": "Border Gateway Protocol",
+    "cat": "core",
+    "layer": "Управляющая плоскость маршрутизации между автономными системами",
+    "transport": "TCP",
+    "ports": "179/TCP",
+    "summary": "Протокол междоменной маршрутизации: автономные системы обмениваются сведениями о доступных IP-префиксах и атрибутах маршрутов. BGP выбирает маршрут с учётом политик и атрибутов, а не просто кратчайшего расстояния.",
+    "related": [
+      "ip",
+      "tcp",
+      "ipv6"
+    ],
+    "standards": [
+      "RFC 4271 — BGP-4: https://www.rfc-editor.org/rfc/rfc4271",
+      "RFC 9234 — BGP Roles: https://www.rfc-editor.org/rfc/rfc9234"
+    ]
+  },
+  {
+    "slug": "ipv6",
+    "name": "IPv6",
+    "full": "Internet Protocol version 6",
+    "cat": "core",
+    "layer": "Сетевой (L3)",
+    "transport": "IP; ICMPv6 для служебных сообщений",
+    "ports": "Адреса 128 бит; портов нет",
+    "summary": "Версия IP с 128-битной адресацией, упрощённым базовым заголовком и встроенными механизмами обнаружения соседей и автоконфигурации. Узел может создать link-local адрес и получить глобальный префикс от маршрутизатора.",
+    "related": [
+      "ip",
+      "icmp",
+      "dhcp",
+      "ethernet",
+      "dns"
+    ],
+    "standards": [
+      "RFC 8200 — IPv6: https://www.rfc-editor.org/rfc/rfc8200",
+      "RFC 4861 — Neighbor Discovery: https://www.rfc-editor.org/rfc/rfc4861",
+      "RFC 4862 — SLAAC: https://www.rfc-editor.org/rfc/rfc4862"
+    ]
+  },
+  {
+    "slug": "dns",
+    "name": "DNS",
+    "full": "Domain Name System",
+    "cat": "core",
+    "layer": "Прикладной протокол инфраструктуры имён",
+    "transport": "Обычно UDP; TCP для отдельных ответов и операций",
+    "ports": "53/UDP и 53/TCP",
+    "summary": "Преобразует доменные имена в записи ресурсов: адреса A/AAAA, MX для почты, NS и другие данные. Клиент обычно обращается к рекурсивному резолверу, который при необходимости проходит иерархию DNS.",
+    "related": [
+      "doh",
+      "dnssec",
+      "dhcp",
+      "http",
+      "smtp",
+      "ipv6"
+    ],
+    "standards": [
+      "RFC 1034 — Concepts and Facilities: https://www.rfc-editor.org/rfc/rfc1034",
+      "RFC 1035 — Implementation and Specification: https://www.rfc-editor.org/rfc/rfc1035"
+    ]
+  },
+  {
+    "slug": "dhcp",
+    "name": "DHCP",
+    "full": "Dynamic Host Configuration Protocol",
+    "cat": "core",
+    "layer": "Прикладной протокол конфигурации сети",
+    "transport": "UDP",
+    "ports": "67/UDP сервер; 68/UDP клиент",
+    "summary": "Автоматически выдаёт устройству IP-конфигурацию: адрес, маску/префикс, шлюз, DNS-серверы и срок аренды. Классический DHCPv4 использует последовательность DORA.",
+    "related": [
+      "ip",
+      "dns",
+      "ipv6",
+      "ethernet"
+    ],
+    "standards": [
+      "RFC 2131 — DHCP: https://www.rfc-editor.org/rfc/rfc2131",
+      "RFC 8415 — DHCPv6: https://www.rfc-editor.org/rfc/rfc8415"
+    ]
+  },
+  {
+    "slug": "icmp",
+    "name": "ICMP",
+    "full": "Internet Control Message Protocol",
+    "cat": "core",
+    "layer": "Сетевой служебный протокол (L3)",
+    "transport": "Встроен в IP; ICMPv4 Protocol 1, ICMPv6 Next Header 58",
+    "ports": "Портов нет",
+    "summary": "Передаёт диагностические и управляющие сообщения о доставке IP-пакетов. На его основе работают ping, traceroute и сообщения о недостижимости или превышении TTL.",
+    "related": [
+      "ip",
+      "ipv6",
+      "tcp",
+      "udp"
+    ],
+    "standards": [
+      "RFC 792 — ICMPv4: https://www.rfc-editor.org/rfc/rfc792",
+      "RFC 4443 — ICMPv6: https://www.rfc-editor.org/rfc/rfc4443"
+    ]
+  },
+  {
+    "slug": "igmp",
+    "name": "IGMP",
+    "full": "Internet Group Management Protocol",
+    "cat": "core",
+    "layer": "Сетевой протокол управления multicast-группами IPv4",
+    "transport": "IP; не TCP/UDP",
+    "ports": "IP Protocol 2; портов нет",
+    "summary": "Позволяет IPv4-узлам сообщать маршрутизатору о вступлении в multicast-группы и выходе из них. Маршрутизатор использует эту информацию, чтобы передавать поток только в сети, где есть подписчики.",
+    "related": [
+      "ip",
+      "ethernet",
+      "ipv6"
+    ],
+    "standards": [
+      "RFC 3376 — IGMPv3: https://www.rfc-editor.org/rfc/rfc3376",
+      "RFC 3810 — MLDv2: https://www.rfc-editor.org/rfc/rfc3810"
+    ]
+  },
+  {
+    "slug": "ntp",
+    "name": "NTP",
+    "full": "Network Time Protocol",
+    "cat": "core",
+    "layer": "Прикладной протокол синхронизации времени",
+    "transport": "UDP",
+    "ports": "123/UDP",
+    "summary": "Синхронизирует часы устройств с источниками точного времени. Клиент и сервер обмениваются четырьмя временными метками, по которым оцениваются смещение часов и задержка пути.",
+    "related": [
+      "udp",
+      "dns",
+      "tls",
+      "ssh"
+    ],
+    "standards": [
+      "RFC 5905 — NTPv4: https://www.rfc-editor.org/rfc/rfc5905"
+    ]
+  },
+  {
+    "slug": "ethernet",
+    "name": "Ethernet",
+    "full": "Ethernet Frames and Switches",
+    "cat": "core",
+    "layer": "Канальный (L2)",
+    "transport": "Ethernet / IEEE 802.3",
+    "ports": "MAC-адреса; портов TCP/UDP нет",
+    "summary": "Передаёт кадры внутри локального канального сегмента. Коммутатор обучается по MAC-адресам источника и направляет известный unicast-кадр на нужный порт.",
+    "related": [
+      "ip",
+      "ipv6",
+      "icmp",
+      "dhcp",
+      "igmp"
+    ],
+    "standards": [
+      "IEEE 802.3 Ethernet: https://www.ieee802.org/3/"
+    ]
+  },
+  {
+    "slug": "http",
+    "name": "HTTP",
+    "full": "Hypertext Transfer Protocol",
+    "cat": "application",
+    "layer": "Прикладной (L7)",
+    "transport": "В HTTP/1.1 и HTTP/2 обычно TCP; HTTP/3 — QUIC/UDP",
+    "ports": "80/TCP (обычно); 443/TCP для HTTPS, 443/UDP для HTTP/3",
+    "summary": "Протокол веб-обмена по модели запрос–ответ. Клиент запрашивает ресурс, сервер возвращает статус, заголовки и, как правило, тело сообщения. В HTTP/1.1 формат сообщений текстовый.",
+    "related": [
+      "dns",
+      "tcp",
+      "https",
+      "quic",
+      "http-proxy",
+      "reverse-proxy"
+    ],
+    "standards": [
+      "RFC 9110 — HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110",
+      "RFC 9112 — HTTP/1.1: https://www.rfc-editor.org/rfc/rfc9112",
+      "RFC 9113 — HTTP/2: https://www.rfc-editor.org/rfc/rfc9113"
+    ]
+  },
+  {
+    "slug": "https",
+    "name": "HTTPS",
+    "full": "HTTP Secure",
+    "cat": "application",
+    "layer": "Прикладной HTTP поверх TLS",
+    "transport": "Обычно TCP + TLS; HTTP/3 использует QUIC",
+    "ports": "443/TCP; 443/UDP для HTTP/3",
+    "summary": "Защищённый веб-обмен: HTTP-сообщения передаются через защищённый канал TLS или через HTTP/3 поверх QUIC. TLS обеспечивает конфиденциальность, целостность и проверку сертификата сервера.",
+    "related": [
+      "http",
+      "dns",
+      "tcp",
+      "tls",
+      "quic"
+    ],
+    "standards": [
+      "RFC 8446 — TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446",
+      "RFC 9114 — HTTP/3: https://www.rfc-editor.org/rfc/rfc9114"
+    ]
+  },
+  {
+    "slug": "websocket",
+    "name": "WebSocket",
+    "full": "Two-way Web Messaging",
+    "cat": "application",
+    "layer": "Прикладной (L7)",
+    "transport": "TCP; WSS — WebSocket поверх TLS",
+    "ports": "Обычно 80/TCP или 443/TCP через HTTP(S)",
+    "summary": "Создаёт постоянный двунаправленный канал между браузером и сервером. После начального HTTP-запроса Upgrade обе стороны могут отправлять небольшие WebSocket-фреймы независимо друг от друга.",
+    "related": [
+      "http",
+      "tcp",
+      "https",
+      "reverse-proxy"
+    ],
+    "standards": [
+      "RFC 6455 — The WebSocket Protocol: https://www.rfc-editor.org/rfc/rfc6455"
+    ]
+  },
+  {
+    "slug": "webrtc",
+    "name": "WebRTC",
+    "full": "Web Real-Time Communication",
+    "cat": "application",
+    "layer": "Прикладной API и набор транспортных/медиа-протоколов",
+    "transport": "UDP предпочтителен; при необходимости TCP/TLS relay",
+    "ports": "Порты динамические; STUN/TURN зависят от конфигурации",
+    "summary": "Позволяет браузерам обмениваться аудио, видео и данными с низкой задержкой. Сигнализация обычно проходит через отдельный сервер; ICE, STUN и TURN помогают найти прямой путь или организовать ретрансляцию.",
+    "related": [
+      "udp",
+      "sip",
+      "rtsp",
+      "rtmp",
+      "tls"
+    ],
+    "standards": [
+      "RFC 8825 — WebRTC Overview: https://www.rfc-editor.org/rfc/rfc8825",
+      "RFC 8445 — ICE: https://www.rfc-editor.org/rfc/rfc8445",
+      "RFC 8489 — STUN: https://www.rfc-editor.org/rfc/rfc8489"
+    ]
+  },
+  {
+    "slug": "sip",
+    "name": "SIP",
+    "full": "Session Initiation Protocol",
+    "cat": "application",
+    "layer": "Прикладная сигнализация VoIP",
+    "transport": "UDP, TCP или TLS",
+    "ports": "5060 (обычно SIP); 5061 (обычно SIPS/TLS)",
+    "summary": "Управляет установлением, изменением и завершением мультимедийных сеансов, например телефонных вызовов. SIP маршрутизирует приглашения и ответы, но обычно не переносит сам голосовой поток.",
+    "related": [
+      "webrtc",
+      "rtsp",
+      "udp",
+      "tls"
+    ],
+    "standards": [
+      "RFC 3261 — SIP: https://www.rfc-editor.org/rfc/rfc3261",
+      "RFC 8866 — SDP: https://www.rfc-editor.org/rfc/rfc8866"
+    ]
+  },
+  {
+    "slug": "rtsp",
+    "name": "RTSP",
+    "full": "Real Time Streaming Protocol",
+    "cat": "application",
+    "layer": "Прикладное управление медиасеансом",
+    "transport": "Обычно TCP для control; RTP может идти UDP или TCP interleaved",
+    "ports": "554/TCP обычно",
+    "summary": "Позволяет управлять удалённым медиапотоком: запросить описание, настроить транспорт, начать воспроизведение и остановить его. Сам медиаконтент обычно доставляется отдельно через RTP.",
+    "related": [
+      "sip",
+      "webrtc",
+      "udp"
+    ],
+    "standards": [
+      "RFC 7826 — RTSP 2.0: https://www.rfc-editor.org/rfc/rfc7826",
+      "RFC 3550 — RTP: https://www.rfc-editor.org/rfc/rfc3550"
+    ]
+  },
+  {
+    "slug": "rtmp",
+    "name": "RTMP",
+    "full": "Real-Time Messaging Protocol",
+    "cat": "application",
+    "layer": "Прикладной потоковый протокол",
+    "transport": "TCP",
+    "ports": "1935/TCP часто используется по умолчанию",
+    "summary": "Передаёт живое аудио/видео от кодировщика к серверу потокового вещания. Типичный сценарий — ingest/publish: клиент подключается к приложению трансляции и публикует медиапоток.",
+    "related": [
+      "rtsp",
+      "webrtc",
+      "tcp",
+      "tls"
+    ],
+    "standards": [
+      "Adobe RTMP Specification (archived): https://rtmp.veriskope.com/docs/spec/"
+    ]
+  },
+  {
+    "slug": "quic",
+    "name": "QUIC",
+    "full": "QUIC / HTTP/3 Transport",
+    "cat": "application",
+    "layer": "Транспортный протокол поверх UDP; используется HTTP/3",
+    "transport": "UDP с интегрированным TLS 1.3",
+    "ports": "443/UDP обычно",
+    "summary": "Современный защищённый транспорт поверх UDP. QUIC объединяет установление защищённого соединения и транспортные функции, поддерживает независимые потоки и миграцию соединения между сетями.",
+    "related": [
+      "udp",
+      "https",
+      "http",
+      "tls",
+      "tcp"
+    ],
+    "standards": [
+      "RFC 9000 — QUIC Transport: https://www.rfc-editor.org/rfc/rfc9000",
+      "RFC 9001 — QUIC-TLS: https://www.rfc-editor.org/rfc/rfc9001",
+      "RFC 9114 — HTTP/3: https://www.rfc-editor.org/rfc/rfc9114"
+    ]
+  },
+  {
+    "slug": "pppoe",
+    "name": "PPPoE",
+    "full": "Point-to-Point Protocol over Ethernet",
+    "cat": "application",
+    "layer": "Канальный доступ / инкапсуляция PPP в Ethernet",
+    "transport": "Ethernet + PPP",
+    "ports": "Discovery EtherType 0x8863; Session 0x8864",
+    "summary": "Используется провайдерами для создания логической PPP-сессии поверх Ethernet-линии. После обнаружения access concentrator стороны согласуют параметры PPP, проходят аутентификацию и получают IP-конфигурацию.",
+    "related": [
+      "ethernet",
+      "ip",
+      "tcp",
+      "udp"
+    ],
+    "standards": [
+      "RFC 2516 — PPPoE: https://www.rfc-editor.org/rfc/rfc2516"
+    ]
+  },
+  {
+    "slug": "smtp",
+    "name": "SMTP",
+    "full": "Simple Mail Transfer Protocol",
+    "cat": "application",
+    "layer": "Прикладной протокол отправки почты",
+    "transport": "TCP",
+    "ports": "25/TCP сервер-сервер; 587/TCP submission; 465/TCP implicit TLS",
+    "summary": "Передаёт электронную почту от клиента к почтовому серверу и между почтовыми серверами. DNS MX помогает найти сервер домена получателя.",
+    "related": [
+      "dns",
+      "pop3",
+      "imap",
+      "tls"
+    ],
+    "standards": [
+      "RFC 5321 — SMTP: https://www.rfc-editor.org/rfc/rfc5321",
+      "RFC 6409 — Message Submission: https://www.rfc-editor.org/rfc/rfc6409"
+    ]
+  },
+  {
+    "slug": "pop3",
+    "name": "POP3",
+    "full": "Post Office Protocol version 3",
+    "cat": "application",
+    "layer": "Прикладной протокол получения почты",
+    "transport": "TCP",
+    "ports": "110/TCP; 995/TCP implicit TLS",
+    "summary": "Позволяет клиенту подключиться к почтовому ящику, получить список сообщений и скачать их. Модель проще IMAP и исторически ориентирована на загрузку писем на клиент.",
+    "related": [
+      "smtp",
+      "imap",
+      "tls"
+    ],
+    "standards": [
+      "RFC 1939 — POP3: https://www.rfc-editor.org/rfc/rfc1939"
+    ]
+  },
+  {
+    "slug": "imap",
+    "name": "IMAP",
+    "full": "Internet Message Access Protocol",
+    "cat": "application",
+    "layer": "Прикладной протокол доступа к почтовому ящику",
+    "transport": "TCP",
+    "ports": "143/TCP; 993/TCP implicit TLS",
+    "summary": "Даёт клиенту доступ к письмам и папкам, которые остаются на сервере. Поддерживает флаги, выбор папки, получение частей сообщения и уведомления о новых письмах.",
+    "related": [
+      "smtp",
+      "pop3",
+      "tls"
+    ],
+    "standards": [
+      "RFC 9051 — IMAP4rev2: https://www.rfc-editor.org/rfc/rfc9051"
+    ]
+  },
+  {
+    "slug": "ftp",
+    "name": "FTP",
+    "full": "File Transfer Protocol",
+    "cat": "application",
+    "layer": "Прикладной протокол передачи файлов",
+    "transport": "TCP; отдельные control и data соединения",
+    "ports": "21/TCP control; data ports динамические",
+    "summary": "Передаёт файлы между клиентом и сервером по двум каналам: управляющему и каналу данных. В классическом FTP команды и учётные данные не шифруются.",
+    "related": [
+      "tcp",
+      "ssh",
+      "tls"
+    ],
+    "standards": [
+      "RFC 959 — FTP: https://www.rfc-editor.org/rfc/rfc959"
+    ]
+  },
+  {
+    "slug": "smb",
+    "name": "SMB",
+    "full": "Server Message Block",
+    "cat": "application",
+    "layer": "Прикладной протокол доступа к файлам и ресурсам",
+    "transport": "TCP",
+    "ports": "445/TCP",
+    "summary": "Обеспечивает сетевой доступ к общим папкам, файлам, принтерам и другим ресурсам, прежде всего в Windows-сетях и NAS. Клиент договаривается о версии, аутентифицируется и открывает ресурс.",
+    "related": [
+      "tcp",
+      "dns",
+      "ssh"
+    ],
+    "standards": [
+      "Microsoft MS-SMB2: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/"
+    ]
+  },
+  {
+    "slug": "ssh",
+    "name": "SSH",
+    "full": "Secure Shell",
+    "cat": "application",
+    "layer": "Прикладной защищённый удалённый доступ",
+    "transport": "TCP",
+    "ports": "22/TCP",
+    "summary": "Создаёт защищённый канал для удалённой командной строки, туннелей и передачи файлов. Сначала стороны согласуют алгоритмы и ключи, затем клиент проверяет host key и аутентифицирует пользователя.",
+    "related": [
+      "tcp",
+      "ftp",
+      "smb",
+      "tls"
+    ],
+    "standards": [
+      "RFC 4251 — SSH Architecture: https://www.rfc-editor.org/rfc/rfc4251",
+      "RFC 4252 — SSH Authentication: https://www.rfc-editor.org/rfc/rfc4252"
+    ]
+  },
+  {
+    "slug": "http-proxy",
+    "name": "HTTP Proxy",
+    "full": "Forward Proxy and CONNECT",
+    "cat": "application",
+    "layer": "Прикладной посредник / архитектурный шаблон",
+    "transport": "Обычно TCP; HTTPS через CONNECT туннель",
+    "ports": "8080/TCP часто встречается, но порт настраиваемый",
+    "summary": "Forward proxy принимает запросы от клиентов и выполняет их от своего имени. Для HTTP клиент отправляет proxy полный URL; для HTTPS использует CONNECT, чтобы создать туннель до целевого сервера.",
+    "related": [
+      "http",
+      "https",
+      "socks5",
+      "reverse-proxy",
+      "tls"
+    ],
+    "standards": [
+      "RFC 9110 §9.3.6 CONNECT: https://www.rfc-editor.org/rfc/rfc9110"
+    ]
+  },
+  {
+    "slug": "socks5",
+    "name": "SOCKS5",
+    "full": "SOCKS Protocol Version 5",
+    "cat": "application",
+    "layer": "Прокси-протокол транспортного уровня",
+    "transport": "Обычно TCP; поддерживает UDP ASSOCIATE",
+    "ports": "1080/TCP часто используется",
+    "summary": "Создаёт прокси-туннель для разных приложений и транспортов. В отличие от HTTP proxy, SOCKS5 не интерпретирует HTTP-запросы и работает как универсальный посредник.",
+    "related": [
+      "http-proxy",
+      "reverse-proxy",
+      "tcp",
+      "udp"
+    ],
+    "standards": [
+      "RFC 1928 — SOCKS Protocol Version 5: https://www.rfc-editor.org/rfc/rfc1928",
+      "RFC 1929 — Username/Password Authentication: https://www.rfc-editor.org/rfc/rfc1929"
+    ]
+  },
+  {
+    "slug": "reverse-proxy",
+    "name": "Reverse Proxy",
+    "full": "Reverse Proxy and TLS Offloading",
+    "cat": "application",
+    "layer": "Архитектурный шаблон на границе сервиса",
+    "transport": "HTTP(S), TCP или иной upstream transport",
+    "ports": "Публично часто 80/443; backend-порты определяются архитектурой",
+    "summary": "Reverse proxy стоит перед приложениями и принимает запросы от клиентов. Он может завершать TLS, маршрутизировать запросы, балансировать нагрузку, кэшировать ответы и скрывать внутреннюю топологию.",
+    "related": [
+      "http",
+      "https",
+      "http-proxy",
+      "tls",
+      "tcp"
+    ],
+    "standards": [
+      "Документация NGINX reverse proxy: https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/",
+      "RFC 8446 — TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446"
+    ]
+  },
+  {
+    "slug": "modbus",
+    "name": "Modbus",
+    "full": "Modbus TCP — Industrial Control / OT",
+    "cat": "application",
+    "layer": "Прикладной протокол промышленной автоматизации",
+    "transport": "TCP",
+    "ports": "502/TCP",
+    "summary": "Позволяет SCADA/HMI и контроллерам PLC читать и записывать регистры и coils. Протокол прост и широко применяется в OT, но базовый Modbus TCP не предоставляет встроенную криптографическую аутентификацию.",
+    "related": [
+      "tcp",
+      "ip",
+      "ethernet"
+    ],
+    "standards": [
+      "Modbus specifications: https://modbus.org/specs.php"
+    ]
+  },
+  {
+    "slug": "doh",
+    "name": "DNS over HTTPS (DoH)",
+    "full": "Private DNS Lookups",
+    "cat": "security",
+    "layer": "Прикладной DNS внутри HTTPS",
+    "transport": "HTTPS поверх TCP/TLS; возможно HTTP/3",
+    "ports": "Обычно 443/TCP или 443/UDP для HTTP/3",
+    "summary": "Передаёт DNS-сообщения внутри HTTPS-запросов. Это скрывает содержимое DNS-запросов от пассивных наблюдателей на пути между клиентом и DoH-резолвером, но не от самого резолвера.",
+    "related": [
+      "dns",
+      "https",
+      "tls",
+      "dnssec"
+    ],
+    "standards": [
+      "RFC 8484 — DNS Queries over HTTPS: https://www.rfc-editor.org/rfc/rfc8484"
+    ]
+  },
+  {
+    "slug": "dnssec",
+    "name": "DNSSEC",
+    "full": "DNS Security Extensions",
+    "cat": "security",
+    "layer": "Расширения DNS для целостности и подлинности",
+    "transport": "DNS поверх UDP/TCP",
+    "ports": "53/UDP и 53/TCP; отдельного порта нет",
+    "summary": "Добавляет цифровые подписи к DNS-данным и позволяет валидатору проверить цепочку доверия от корневой зоны до нужной зоны. DNSSEC подтверждает подлинность и целостность ответов, но не шифрует запросы.",
+    "related": [
+      "dns",
+      "doh",
+      "tls"
+    ],
+    "standards": [
+      "RFC 4033 — DNSSEC Introduction: https://www.rfc-editor.org/rfc/rfc4033",
+      "RFC 4034 — DNSSEC Resource Records: https://www.rfc-editor.org/rfc/rfc4034",
+      "RFC 4035 — DNSSEC Protocol Modifications: https://www.rfc-editor.org/rfc/rfc4035"
+    ]
+  },
+  {
+    "slug": "wpa2",
+    "name": "Wi-Fi WPA2",
+    "full": "Wi-Fi Network Access (WPA2)",
+    "cat": "security",
+    "layer": "Канальный доступ и защита Wi-Fi (L2)",
+    "transport": "IEEE 802.11; криптографическая защита кадров",
+    "ports": "2.4/5 GHz; сетевых портов TCP/UDP нет",
+    "summary": "Защищает беспроводную сеть и трафик между клиентом и точкой доступа. После обнаружения сети и ассоциации стороны выполняют 4-way handshake, подтверждая владение ключевым материалом и устанавливая временные ключи.",
+    "related": [
+      "wpa3",
+      "radius",
+      "ethernet",
+      "dhcp"
+    ],
+    "standards": [
+      "IEEE 802.11 standard: https://standards.ieee.org/standard/802_11-2020.html",
+      "Wi-Fi Alliance Security: https://www.wi-fi.org/discover-wi-fi/security"
+    ]
+  },
+  {
+    "slug": "wpa3",
+    "name": "WPA3",
+    "full": "Wi-Fi Protected Access 3",
+    "cat": "security",
+    "layer": "Канальный доступ и защита Wi-Fi (L2)",
+    "transport": "IEEE 802.11; SAE для Personal, 802.1X для Enterprise",
+    "ports": "Порты TCP/UDP не применяются",
+    "summary": "Поколение защиты Wi-Fi, которое в Personal-режиме использует SAE вместо PSK-handshake и требует Protected Management Frames. SAE повышает устойчивость к офлайн-перебору паролей и обеспечивает свойства forward secrecy.",
+    "related": [
+      "wpa2",
+      "radius",
+      "ethernet"
+    ],
+    "standards": [
+      "Wi-Fi Alliance WPA3: https://www.wi-fi.org/discover-wi-fi/security"
+    ]
+  },
+  {
+    "slug": "radius",
+    "name": "RADIUS / 802.1X",
+    "full": "Enterprise Wi-Fi Authentication",
+    "cat": "security",
+    "layer": "AAA и контроль доступа на сетевой границе",
+    "transport": "RADIUS обычно UDP; EAP переносится через 802.1X",
+    "ports": "1812/UDP authentication; 1813/UDP accounting (часто)",
+    "summary": "Организует централизованную аутентификацию, авторизацию и учёт (AAA). В Enterprise Wi-Fi точка доступа выступает authenticator и пересылает EAP-обмен между клиентом и RADIUS-сервером.",
+    "related": [
+      "wpa2",
+      "wpa3",
+      "tls",
+      "dhcp"
+    ],
+    "standards": [
+      "RFC 2865 — RADIUS: https://www.rfc-editor.org/rfc/rfc2865",
+      "RFC 3748 — EAP: https://www.rfc-editor.org/rfc/rfc3748",
+      "RFC 5216 — EAP-TLS: https://www.rfc-editor.org/rfc/rfc5216"
+    ]
+  },
+  {
+    "slug": "captive-portal",
+    "name": "Captive Portal",
+    "full": "Hotel and Café Wi-Fi Login",
+    "cat": "security",
+    "layer": "Контроль доступа до предоставления интернет-доступа",
+    "transport": "Обычно DHCP + HTTP/HTTPS redirect + web authentication",
+    "ports": "Порты зависят от портала; часто HTTP/HTTPS",
+    "summary": "Ограничивает доступ нового клиента до прохождения веб-авторизации или принятия условий. Клиент получает IP-адрес, но firewall перенаправляет проверочные запросы на страницу входа.",
+    "related": [
+      "dhcp",
+      "dns",
+      "https",
+      "wpa2",
+      "wpa3"
+    ],
+    "standards": [
+      "RFC 8908 — Captive Portal API: https://www.rfc-editor.org/rfc/rfc8908",
+      "RFC 8910 — Captive-Portal Identification: https://www.rfc-editor.org/rfc/rfc8910"
+    ]
+  },
+  {
+    "slug": "tls",
+    "name": "TLS/SSL",
+    "full": "Transport Layer Security",
+    "cat": "security",
+    "layer": "Криптографический протокол защиты канала",
+    "transport": "Поверх TCP; QUIC использует TLS 1.3 handshake",
+    "ports": "Порт определяется приложением: 443 HTTPS, 993 IMAPS и т. п.",
+    "summary": "Создаёт защищённый канал поверх транспортного соединения. TLS согласует версии и алгоритмы, проверяет сертификат сервера и выводит общие ключи для шифрования и контроля целостности.",
+    "related": [
+      "https",
+      "doh",
+      "ssh",
+      "smtp",
+      "imap",
+      "quic",
+      "wireguard"
+    ],
+    "standards": [
+      "RFC 8446 — TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446",
+      "RFC 9325 — Recommendations for Secure Use of TLS: https://www.rfc-editor.org/rfc/rfc9325"
+    ]
+  },
+  {
+    "slug": "wireguard",
+    "name": "WireGuard",
+    "full": "A Modern VPN",
+    "cat": "security",
+    "layer": "VPN-туннель поверх IP",
+    "transport": "UDP",
+    "ports": "51820/UDP часто используется по умолчанию, но порт настраиваемый",
+    "summary": "Создаёт компактный зашифрованный IP-туннель между узлами на основе публичных ключей и криптографического handshake. Маршрутизация пакетов связана с криптографическими peer-ключами.",
+    "related": [
+      "ipsec",
+      "udp",
+      "ip",
+      "tls"
+    ],
+    "standards": [
+      "WireGuard protocol: https://www.wireguard.com/protocol/",
+      "WireGuard documentation: https://www.wireguard.com/"
+    ]
+  },
+  {
+    "slug": "ipsec",
+    "name": "IPsec / IKEv2",
+    "full": "IP Security — IKEv2 and ESP",
+    "cat": "security",
+    "layer": "Сетевой уровень (L3), VPN и защита IP-пакетов",
+    "transport": "IKE использует UDP; ESP — IP protocol 50; NAT-T инкапсулирует ESP в UDP",
+    "ports": "500/UDP IKE; 4500/UDP NAT-T",
+    "summary": "Набор протоколов для защиты IP-трафика. IKEv2 согласует параметры и ключи, а ESP обеспечивает конфиденциальность и/или целостность пакетов между узлами или шлюзами.",
+    "related": [
+      "wireguard",
+      "ip",
+      "udp",
+      "tls"
+    ],
+    "standards": [
+      "RFC 7296 — IKEv2: https://www.rfc-editor.org/rfc/rfc7296",
+      "RFC 4303 — ESP: https://www.rfc-editor.org/rfc/rfc4303"
+    ]
+  }
+]
