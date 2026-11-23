@@ -34,10 +34,12 @@
 
 ## Безопасность
 
-- [RFC 8446 — TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+- [RFC 9846 — TLS 1.3 (актуализированная спецификация; заменяет RFC 8446)](https://www.rfc-editor.org/rfc/rfc9846)
+- [RFC 8446 — TLS 1.3 (предыдущая редакция, заменена RFC 9846)](https://www.rfc-editor.org/rfc/rfc8446)
 - [RFC 8484 — DNS over HTTPS](https://www.rfc-editor.org/rfc/rfc8484)
 - [RFC 4033–4035 — DNSSEC](https://www.rfc-editor.org/rfc/rfc4033)
 - [RFC 2865 — RADIUS](https://www.rfc-editor.org/rfc/rfc2865)
+- [RFC 9190 — EAP-TLS 1.3 (обновляет RFC 5216)](https://www.rfc-editor.org/rfc/rfc9190)
 - [RFC 8908 — Captive Portal API](https://www.rfc-editor.org/rfc/rfc8908)
 - [RFC 7296 — IKEv2](https://www.rfc-editor.org/rfc/rfc7296)
 - [RFC 4303 — ESP](https://www.rfc-editor.org/rfc/rfc4303)

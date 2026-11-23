@@ -46,7 +46,7 @@
 
 ## Стандарты и дополнительное чтение
 
-- RFC 8446 — TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446
+- RFC 9846 — TLS 1.3 (обновлённая спецификация; заменяет RFC 8446): https://www.rfc-editor.org/rfc/rfc9846
 - RFC 9114 — HTTP/3: https://www.rfc-editor.org/rfc/rfc9114
 
 ## Вопросы для самопроверки

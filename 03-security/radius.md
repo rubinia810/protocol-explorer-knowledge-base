@@ -47,7 +47,8 @@
 
 - RFC 2865 — RADIUS: https://www.rfc-editor.org/rfc/rfc2865
 - RFC 3748 — EAP: https://www.rfc-editor.org/rfc/rfc3748
-- RFC 5216 — EAP-TLS: https://www.rfc-editor.org/rfc/rfc5216
+- RFC 5216 — EAP-TLS (базовая спецификация): https://www.rfc-editor.org/rfc/rfc5216
+- RFC 9190 — EAP-TLS 1.3 (обновляет RFC 5216): https://www.rfc-editor.org/rfc/rfc9190
 
 ## Вопросы для самопроверки
 
