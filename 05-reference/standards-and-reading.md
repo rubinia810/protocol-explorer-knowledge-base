@@ -12,6 +12,8 @@
 - [RFC 1034 — DNS Concepts](https://www.rfc-editor.org/rfc/rfc1034) и [RFC 1035 — DNS Implementation](https://www.rfc-editor.org/rfc/rfc1035)
 - [RFC 2131 — DHCP](https://www.rfc-editor.org/rfc/rfc2131)
 - [RFC 792 — ICMP](https://www.rfc-editor.org/rfc/rfc792)
+- [RFC 2236 — IGMPv2, версия демонстрации](https://www.rfc-editor.org/rfc/rfc2236)
+
 - [RFC 3376 — IGMPv3](https://www.rfc-editor.org/rfc/rfc3376)
 - [RFC 5905 — NTPv4](https://www.rfc-editor.org/rfc/rfc5905)
 - [IEEE 802.3 — Ethernet](https://www.ieee802.org/3/)
@@ -22,6 +24,8 @@
 - [RFC 6455 — WebSocket](https://www.rfc-editor.org/rfc/rfc6455)
 - [RFC 8825 — WebRTC Overview](https://www.rfc-editor.org/rfc/rfc8825)
 - [RFC 3261 — SIP](https://www.rfc-editor.org/rfc/rfc3261)
+- [RFC 2326 — RTSP/1.0, версия демонстрации; заменён RFC 7826](https://www.rfc-editor.org/rfc/rfc2326)
+
 - [RFC 7826 — RTSP 2.0](https://www.rfc-editor.org/rfc/rfc7826)
 - [RFC 5321 — SMTP](https://www.rfc-editor.org/rfc/rfc5321)
 - [RFC 1939 — POP3](https://www.rfc-editor.org/rfc/rfc1939)

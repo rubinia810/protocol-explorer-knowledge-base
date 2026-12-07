@@ -4,7 +4,7 @@
 
 ## Кратко
 
-Поколение защиты Wi-Fi, которое в Personal-режиме использует SAE вместо PSK-handshake и требует Protected Management Frames. SAE повышает устойчивость к офлайн-перебору паролей и обеспечивает свойства forward secrecy.
+Поколение защиты Wi-Fi: в Personal-режиме SAE формирует PMK на основе пароля, затем выполняется 4-way handshake для получения и установки ключей сеанса. Требуются Protected Management Frames. SAE повышает устойчивость к офлайн-перебору и обеспечивает forward secrecy.
 
 ## Паспорт протокола
 

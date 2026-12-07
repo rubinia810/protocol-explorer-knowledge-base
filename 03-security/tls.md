@@ -39,6 +39,8 @@
 
 [HTTPS](../02-application/https.md), [DNS over HTTPS (DoH)](../03-security/doh.md), [SSH](../02-application/ssh.md), [SMTP](../02-application/smtp.md), [IMAP](../02-application/imap.md), [QUIC](../02-application/quic.md), [WireGuard](../03-security/wireguard.md)
 
+HTTPS, DoH и защищённая почта используют TLS; QUIC интегрирует рукопожатие TLS 1.3. Ссылки на SSH и WireGuard — **сравнительные**: SSH использует собственные протоколы защищённого обмена, WireGuard — Noise_IK; они не работают поверх TLS.
+
 ## Ограничения и безопасность
 
 - SSL 2.0/3.0 устарели; в новых системах используйте TLS 1.2/1.3 с безопасной конфигурацией.
@@ -49,6 +51,10 @@
 
 - RFC 9846 — The Transport Layer Security (TLS) Protocol Version 1.3 (обновлённая спецификация; заменяет RFC 8446): https://www.rfc-editor.org/rfc/rfc9846
 - RFC 9325 — Recommendations for Secure Use of TLS: https://www.rfc-editor.org/rfc/rfc9325
+
+## Разбор демонстрации
+
+[Практический разбор TLS](../07-observations/tls-lab.md) — события учебного сценария, технические пояснения и выводы.
 
 ## Вопросы для самопроверки
 

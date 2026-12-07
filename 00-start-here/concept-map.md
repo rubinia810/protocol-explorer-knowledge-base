@@ -23,7 +23,7 @@ flowchart TD
 
 - [HTTP](../02-application/http.md) использует адрес сервера, который обычно получают через [DNS](../01-core/dns.md).
 - В HTTP/1.1 и HTTP/2 типичный транспорт — [TCP](../01-core/tcp.md); защищённый вариант добавляет [TLS](../03-security/tls.md) и называется [HTTPS](../02-application/https.md).
-- [HTTP/3](../02-application/quic.md) переносит HTTP поверх [QUIC](../02-application/quic.md), работающего на UDP.
+- [HTTP/3](../02-application/quic.md) переносит HTTP поверх [QUIC](../02-application/quic.md), работающего на [UDP](../01-core/udp.md) поверх [IP](../01-core/ip.md).
 - [DoH](../03-security/doh.md) защищает канал DNS-запроса до резолвера; [DNSSEC](../03-security/dnssec.md) проверяет подлинность DNS-ответов. Это разные свойства.
 
 ### 2. Доставка по сети

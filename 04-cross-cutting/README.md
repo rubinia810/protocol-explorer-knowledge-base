@@ -10,3 +10,5 @@
 - [Доступ к Wi-Fi](wireless-access.md)
 - [Эксплуатация и диагностика](operations-and-observability.md)
 - [OT и промышленные сети](ot-and-industrial-networks.md)
+
+- [Карта и типы взаимосвязей](protocol-relationships.md)

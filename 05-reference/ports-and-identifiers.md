@@ -20,12 +20,20 @@
 | 465 | TCP | SMTP submission over implicit TLS | Клиентская отправка |
 | 500 | UDP | IKE/IPsec | Начало IKE |
 | 502 | TCP | Modbus TCP | OT/industrial control |
-| 5060/5061 | UDP/TCP/TLS | SIP | 5061 обычно для SIP over TLS |
 | 554 | TCP | RTSP | Управление медиасеансом |
+| 587 | TCP | SMTP submission | Обычно переход на TLS через STARTTLS |
+| 993 | TCP | IMAP | Implicit TLS |
+| 995 | TCP | POP3 | Implicit TLS |
+| 1080 | TCP | SOCKS5 | Типичный порт, настраивается |
 | 1812/1813 | UDP | RADIUS | Authentication / accounting |
 | 1935 | TCP | RTMP | Часто ingest live-stream |
+| 3128/8080 | TCP | HTTP forward proxy | Типичные порты, настраиваются |
 | 4500 | UDP | IPsec NAT-T | ESP в UDP при NAT traversal |
+| 5060 | UDP/TCP | SIP | Обычная сигнализация |
+| 5061 | TCP | SIP поверх TLS | TLS — защита над TCP, а не отдельный транспорт |
 | 51820 | UDP | WireGuard | Типичный default, может быть изменён |
+
+Для режимов защищённой почты см. [RFC 8314](https://www.rfc-editor.org/rfc/rfc8314), для SIP — [RFC 3261](https://www.rfc-editor.org/rfc/rfc3261), для SOCKS5 — [RFC 1928](https://www.rfc-editor.org/rfc/rfc1928). Порты proxy настраиваются; 3128/8080 не являются обязательным свойством протокола. На 110/143 также возможен переход на TLS (STLS/STARTTLS); номер порта сам по себе не доказывает наличие шифрования.
 
 ## Не путать порт и IP protocol number
 
